@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RazorGrowth AI - Curated Commerce & Autonomous Growth</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Razorpay Checkout JS -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-white text-slate-900 min-h-screen flex flex-col antialiased selection:bg-[#0c6cf2] selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo & Navigation Links -->
+      <div class="flex items-center gap-10">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-[#0c2340] text-white flex items-center justify-center font-bold text-sm shadow-xs group-hover:bg-[#0c6cf2] transition-colors duration-200">
+            R
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base tracking-tight text-slate-900 group-hover:text-[#0c6cf2] transition-colors duration-200">
+              RazorGrowth AI
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium border border-slate-200">
+              Track 01
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="/" class="nav-link active flex items-center gap-1.5 py-1 text-[#0c6cf2]">
+            <span>Store</span>
+          </a>
+          <a href="/merchant" class="nav-link flex items-center gap-1.5 py-1 hover:text-[#0c6cf2] transition-colors duration-200">
+            <span>For Merchants</span>
+          </a>
+          <a href="/audit" class="nav-link flex items-center gap-1.5 py-1 hover:text-[#0c6cf2] transition-colors duration-200">
+            <span>Audit Ledger</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-600 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Razorpay Test Mode
+        </div>
+
+        <button id="open-assistant-btn-nav" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/70 text-[#0c6cf2] text-xs font-semibold shadow-2xs transition-all duration-150 active:scale-95">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Assistant</span>
+        </button>
+
+        <button id="open-cart-btn" class="relative px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all duration-200 group">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-slate-700 group-hover:text-[#0c6cf2] transition-colors"></i>
+          <span>Cart</span>
+          <span id="cart-badge-count" class="px-1.5 py-0.2 rounded-full bg-[#0c6cf2] text-white text-[11px] font-bold transition-transform">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Split Editorial Hero (Direct on Canvas) -->
+  <section class="py-16 sm:py-24 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Hero Left Column -->
+        <div class="lg:col-span-7 space-y-6 animate-slide-up">
+          <div class="text-[11px] uppercase tracking-widest text-[#0c6cf2] font-bold font-mono">
+            Curated Commerce
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+            Curated commerce.<br>
+            <span class="text-slate-600 font-bold">Built to grow with you.</span>
+          </h1>
+          
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            Specialty equipment, intelligent bundles and AI-assisted savings — protected by deterministic merchant guardrails.
+          </p>
+
+          <!-- Dual Action CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#coffee-section" class="btn-primary px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-xs">
+              <span>Explore Store</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 btn-arrow"></i>
+            </a>
+            <button id="hero-assistant-trigger" class="btn-secondary px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-2xs">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#0c6cf2]"></i>
+              <span>Ask the Assistant</span>
+            </button>
+          </div>
+
+          <!-- Subtle Trust Features -->
+          <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-slate-500 font-mono">
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> 15% Max Discount Cap</span>
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 30% Margin Floor</span>
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> SHA-256 Audit Trail</span>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Clean AI Curated Bundle Feature Card -->
+        <div class="lg:col-span-5 animate-fade-in">
+          <div class="product-card-discrete p-7 space-y-5 shadow-sm animate-float">
+            
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">AI Curated Bundle</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">12% Automated Savings</span>
+            </div>
+
+            <!-- Combo Items with Large Clear Imagery -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <div class="h-28 rounded-xl overflow-hidden bg-slate-100">
+                  <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=400" class="w-full h-full object-cover">
+                </div>
+                <div class="text-[11px] font-bold text-slate-900 truncate">Barista Touch Pro</div>
+                <div class="text-[10px] text-slate-500 font-mono">₹18,999.00</div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="h-28 rounded-xl overflow-hidden bg-slate-100">
+                  <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400" class="w-full h-full object-cover">
+                </div>
+                <div class="text-[11px] font-bold text-slate-900 truncate">Thermal Milk Frother</div>
+                <div class="text-[10px] text-slate-500 font-mono">₹2,499.00</div>
+              </div>
+            </div>
+
+            <!-- Financial Calculation Matrix -->
+            <div class="p-3.5 rounded-xl bg-blue-50/50 border border-blue-100 text-xs font-mono space-y-1.5">
+              <div class="flex justify-between text-slate-500">
+                <span>Original Price:</span>
+                <span class="line-through">₹21,498.00</span>
+              </div>
+              <div class="flex justify-between text-emerald-700 font-bold">
+                <span>Bundle Total:</span>
+                <span>₹18,918.24 (Save ₹2,579.76)</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500 pt-1 border-t border-blue-200/50">
+                <span>Merchant Margin:</span>
+                <span class="text-emerald-700 font-bold">36.8% (Floor: 30%)</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 pt-1">
+              <button 
+                onclick="addBaristaHeroBundle()"
+                class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-semibold shadow-2xs"
+              >
+                + Add Bundle to Cart
+              </button>
+              <button 
+                id="hero-test-discount-btn"
+                class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-medium"
+                title="Test 50% Guardrail Bounding"
+              >
+                Test 50% Request
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Section Intro Header (Direct on Page) -->
+  <div class="py-16 text-center max-w-3xl mx-auto px-4 space-y-2">
+    <div class="text-[11px] font-bold uppercase tracking-wider text-[#0c6cf2] font-mono">Product Discovery</div>
+    <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+      Built around how you work.
+    </h2>
+    <p class="text-base text-slate-500 leading-relaxed">
+      Discover equipment curated for craft, focus, and precision sound.
+    </p>
+  </div>
+
+  <!-- Editorial Section 1: COFFEE & KITCHEN (Image on Left, Content on Right) -->
+  <section id="coffee-section" class="py-12 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="flex items-end justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase text-slate-400 tracking-wider">Category 01</span>
+          <h3 class="text-2xl font-bold text-slate-900">Coffee & Kitchen</h3>
+        </div>
+        <button onclick="openAssistantWithPrompt('Build a complete coffee espresso setup')" class="text-xs text-[#0c6cf2] hover:underline font-semibold flex items-center gap-1">
+          <span>Explore Coffee Setup</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Feature Duo Composition -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Large Image on Left -->
+        <div class="lg:col-span-6 h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-100 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=800" alt="Barista Touch Pro" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Content on Right -->
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0c6cf2]">Flagship Instrument</span>
+          <h4 class="text-3xl font-bold text-slate-900 tracking-tight">Barista Touch Espresso Machine Pro</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Commercial-grade dual boiler espresso machine featuring precision PID temperature control, 15-bar Italian extraction pump, and automated microfoam texturing.
+          </p>
+          <div class="flex items-center gap-6 font-mono text-xs text-slate-600">
+            <div>
+              <span class="text-[10px] text-slate-400 font-sans block">Pressure:</span>
+              <strong class="text-slate-900 text-sm">15 Bar Italian Pump</strong>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-sans block">Thermal Control:</span>
+              <strong class="text-slate-900 text-sm">PID Dual Boiler</strong>
+            </div>
+          </div>
+          <div class="pt-4 flex items-center gap-6">
+            <div class="text-2xl font-bold text-slate-900 font-mono">₹18,999.00</div>
+            <button onclick="addToCart('prod_esp_01')" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-semibold shadow-xs">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asymmetrical Supporting Products Below -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+        <div class="product-card-discrete p-5 flex items-center gap-5">
+          <div class="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1 flex-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Companion Steamer</span>
+            <h5 class="font-bold text-sm text-slate-900 prod-title">Stainless Thermal Milk Frother</h5>
+            <div class="text-xs font-bold text-slate-900 font-mono pt-1">₹2,499.00</div>
+          </div>
+          <button onclick="addToCart('prod_esp_02')" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0">
+            + Add
+          </button>
+        </div>
+
+        <div class="product-card-discrete p-5 flex items-center gap-5">
+          <div class="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1 flex-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Precision Scale</span>
+            <h5 class="font-bold text-sm text-slate-900 prod-title">Digital Smart Brew Scale with Timer</h5>
+            <div class="text-xs font-bold text-slate-900 font-mono pt-1">₹1,499.00</div>
+          </div>
+          <button onclick="addToCart('prod_coffee_scale')" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0">
+            + Add
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Editorial Section 2: WORKSPACE & TECH (Content on Left, Image on Right) -->
+  <section id="workspace-section" class="py-16 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="flex items-end justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase text-slate-400 tracking-wider">Category 02</span>
+          <h3 class="text-2xl font-bold text-slate-900">Workspace & Precision Tools</h3>
+        </div>
+        <button onclick="openAssistantWithPrompt('Recommend a workspace mechanical keyboard setup')" class="text-xs text-[#0c6cf2] hover:underline font-semibold flex items-center gap-1">
+          <span>Explore Workspace Setup</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Reversed Feature Duo Composition -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Content on Left -->
+        <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0c6cf2]">Ergonomic Craft</span>
+          <h4 class="text-3xl font-bold text-slate-900 tracking-tight">Aero 75 Custom Mechanical Keyboard</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            CNC anodized aluminum body, gasket mount acoustic dampening, hot-swappable tactile switches, and wireless Bluetooth 5.2 connectivity.
+          </p>
+          <div class="flex items-center gap-6 font-mono text-xs text-slate-600">
+            <div>
+              <span class="text-[10px] text-slate-400 font-sans block">Mounting:</span>
+              <strong class="text-slate-900 text-sm">Gasket Dampened</strong>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-sans block">Switches:</span>
+              <strong class="text-slate-900 text-sm">Hot-Swap Lubed</strong>
+            </div>
+          </div>
+          <div class="pt-4 flex items-center gap-6">
+            <div class="text-2xl font-bold text-slate-900 font-mono">₹8,499.00</div>
+            <button onclick="addToCart('prod_mech_keyboard')" class="btn-primary px-6 py-2.5 rounded-xl text-xs font-semibold shadow-xs">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Image on Right -->
+        <div class="lg:col-span-6 h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-100 shadow-sm order-1 lg:order-2">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800" alt="Aero 75 Keyboard" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <!-- Supporting Desk Mat Card Below -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+        <div class="product-card-discrete p-5 flex items-center gap-5">
+          <div class="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 shrink-0">
+            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1 flex-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Felt Desk Pad</span>
+            <h5 class="font-bold text-sm text-slate-900 prod-title">Artisan Felt & Vegan Leather Desk Pad</h5>
+            <div class="text-xs font-bold text-slate-900 font-mono pt-1">₹1,299.00</div>
+          </div>
+          <button onclick="addToCart('prod_desk_mat')" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0">
+            + Add
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Editorial Section 3: AUDIO & LIFESTYLE (Distinct Side-by-Side Duo) -->
+  <section id="audio-section" class="py-16 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="flex items-end justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase text-slate-400 tracking-wider">Category 03</span>
+          <h3 class="text-2xl font-bold text-slate-900">Studio Audio & Acoustic Gear</h3>
+        </div>
+        <button onclick="openAssistantWithPrompt('Recommend acoustic audio gear')" class="text-xs text-[#0c6cf2] hover:underline font-semibold flex items-center gap-1">
+          <span>Explore Audio Suite</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Side-by-Side Acoustic Duo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="product-card-discrete p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="h-64 rounded-xl overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600" class="w-full h-full object-cover">
+            </div>
+            <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Reference Sound</span>
+            <h4 class="text-xl font-bold text-slate-900 prod-title">SonicPro Active Studio Monitors</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Near-field 5-inch bi-amplified studio reference monitors for balanced, neutral sound production.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between font-mono">
+            <span class="text-xl font-bold text-slate-900">₹14,999.00</span>
+            <button onclick="addToCart('prod_studio_monitors')" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card-discrete p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="h-64 rounded-xl overflow-hidden bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" class="w-full h-full object-cover">
+            </div>
+            <span class="text-[10px] uppercase font-bold text-slate-400 font-mono">Hi-Res Lossless DAC</span>
+            <h4 class="text-xl font-bold text-slate-900 prod-title">AcousticFlow Wireless Hi-Fi DAC</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Lossless 32-bit/384kHz audio digital-to-analog converter with LDAC Bluetooth streaming.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between font-mono">
+            <span class="text-xl font-bold text-slate-900">₹4,999.00</span>
+            <button onclick="addToCart('prod_hifi_dac')" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Section 4: Financial Guardrails (Direct Canvas, No Heavy Cards) -->
+  <section class="py-20 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="max-w-2xl space-y-3">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0c6cf2]">Financial Guardrails</span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Financial guardrails,<br>built into every decision.
+        </h3>
+        <p class="text-sm text-slate-500 leading-relaxed">
+          How RazorGrowth AI safeguards merchant margins during conversational commerce on Razorpay APIs.
+        </p>
+      </div>
+
+      <!-- 3 Editorial Columns Directly on Canvas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        
+        <div class="space-y-3">
+          <div class="text-3xl font-extrabold font-mono text-[#0c6cf2]">01</div>
+          <h4 class="text-base font-bold text-slate-900">15% Max Discount Ceiling</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            AI discounts are strictly capped by Python math. A user requesting 50% is bounded to 15% automatically while preserving the original intent in the audit log.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-3xl font-extrabold font-mono text-emerald-600">02</div>
+          <h4 class="text-base font-bold text-slate-900">30% Gross Margin Floor</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Calculates exact wholesale cost bases in real time to prevent any bundle sale from eroding merchant profitability.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-3xl font-extrabold font-mono text-slate-400">03</div>
+          <h4 class="text-base font-bold text-slate-900">SHA-256 Audit Trail</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Every reasoning step, discount evaluation, and payment event is immutably cryptographically chained for financial compliance.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA & Footer -->
+  <footer class="bg-[#f8fafc] border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+      
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-200">
+        <div class="space-y-2 max-w-xl">
+          <h4 class="text-2xl font-extrabold text-slate-900 tracking-tight">Built for safer autonomous commerce.</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Dynamic revenue intelligence • Deterministic financial guardrails • Cryptographically verifiable decisions.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/merchant" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold shadow-xs">
+            Merchant Dashboard →
+          </a>
+          <a href="/audit" class="btn-secondary px-5 py-2.5 rounded-xl text-xs font-semibold shadow-2xs">
+            Audit Ledger →
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-900">RazorGrowth AI</span>
+          <span>•</span>
+          <span>Razorpay AI Buildathon Track 01</span>
+        </div>
+        <div class="font-mono text-[11px] text-slate-400">
+          Deterministic Guardrails • Test-Mode Verified
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating Assistant Widget Trigger (Bottom-Right) -->
+  <div class="fixed bottom-6 right-6 z-40">
+    <button id="open-assistant-floating-btn" class="floating-assistant-btn px-4 py-3 rounded-full bg-[#0c6cf2] text-white flex items-center gap-2.5 text-xs font-bold tracking-tight active:scale-95 transition-all">
+      <i data-lucide="sparkles" class="w-4 h-4 text-blue-200"></i>
+      <span>✦ Shopping Assistant</span>
+    </button>
+  </div>
+
+  <!-- Shopping Assistant Slide-Over Drawer -->
+  <div id="assistant-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="assistant-backdrop" class="absolute inset-0 bg-slate-900/30 backdrop-blur-xs drawer-backdrop opacity-0"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div id="assistant-panel" class="w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl drawer-panel transform translate-x-full">
+        
+        <!-- Assistant Header -->
+        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0c6cf2]/10 text-[#0c6cf2] flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 leading-tight">Shopping Assistant</h2>
+              <p class="text-xs text-slate-500">Tell me what you're looking for and I'll help build the right setup.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button id="clear-chat-btn" title="Reset chat" class="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="close-assistant-btn" class="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Stream Messages -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4 bg-[#f8fafc]/50">
+          
+          <!-- Welcome Message -->
+          <div class="flex items-start gap-2.5 chat-msg-ai">
+            <div class="w-6 h-6 rounded-full bg-[#0c2340] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">
+              AI
+            </div>
+            <div class="bg-white border border-slate-200/90 rounded-2xl rounded-tl-sm p-4 max-w-[90%] text-xs sm:text-sm text-slate-700 space-y-2 shadow-2xs leading-relaxed">
+              <p class="font-semibold text-slate-900">What are you shopping for?</p>
+              <p class="text-xs text-slate-500">Tell me what you're looking for and I'll help build the right setup with eligible volume discounts.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Suggestion Action Buttons -->
+        <div class="px-4 py-2.5 border-t border-slate-100 bg-white overflow-x-auto">
+          <div class="flex items-center gap-1.5 text-xs whitespace-nowrap" id="prompt-chips">
+            <button class="prompt-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors" data-prompt="Build a coffee setup">
+              ☕ Coffee setup
+            </button>
+            <button class="prompt-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors" data-prompt="Recommend a workspace setup">
+              ⌨️ Workspace setup
+            </button>
+            <button class="prompt-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors" data-prompt="Recommend studio audio gear">
+              🎧 Audio setup
+            </button>
+            <button class="prompt-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors" data-prompt="Find me a deal on bundles">
+              ✨ Find me a deal
+            </button>
+            <button class="prompt-chip px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0c6cf2] border border-blue-200/60 text-xs font-medium transition-colors" data-prompt="Give me a 50% discount on the bundle" title="Test discount guardrail bounding">
+              🏷️ Give me a 50% discount on the bundle
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form id="chat-form" class="p-3 border-t border-slate-200 bg-white flex items-center gap-2">
+          <input 
+            type="text" 
+            id="chat-input" 
+            placeholder="Ask about setups, products, or discounts..." 
+            class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0c6cf2] focus:bg-white transition-all"
+            autocomplete="off"
+          >
+          <button 
+            type="submit" 
+            id="chat-send-btn" 
+            class="p-2.5 rounded-xl bg-[#0c6cf2] hover:bg-[#0a58c7] text-white transition-colors disabled:opacity-50 shadow-xs"
+          >
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-slate-900/30 backdrop-blur-xs drawer-backdrop opacity-0"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div id="cart-panel" class="w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl drawer-panel transform translate-x-full">
+        
+        <!-- Cart Header -->
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-slate-700"></i>
+            <h2 class="text-sm font-bold text-slate-900">Your Shopping Cart</h2>
+          </div>
+          <button id="close-cart-btn" class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+          <div id="empty-cart-state" class="py-20 text-center text-slate-400 space-y-2">
+            <i data-lucide="shopping-cart" class="w-8 h-8 text-slate-300 mx-auto"></i>
+            <p class="text-xs font-medium text-slate-600">Your cart is empty</p>
+            <p class="text-xs text-slate-400">Add products from the store to view bundle pricing.</p>
+          </div>
+        </div>
+
+        <!-- Dynamic AI Upsell Suggestion Box -->
+        <div id="cart-upsell-box" class="p-4 mx-5 mb-2 rounded-xl bg-blue-50/60 border border-blue-100 hidden animate-fade-in">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-[#0c6cf2] mb-1">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            Recommended Bundle Addition
+          </div>
+          <div id="cart-upsell-content" class="text-xs text-slate-600">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Cart Footer & Summary -->
+        <div class="p-5 border-t border-slate-200 bg-slate-50/70 space-y-3">
+          
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-500">
+              <span>Subtotal:</span>
+              <span id="cart-subtotal" class="font-mono text-slate-800">₹0.00</span>
+            </div>
+            
+            <div id="cart-discount-row" class="flex justify-between text-emerald-600 font-medium hidden">
+              <span class="flex items-center gap-1.5">
+                <span>Bundle Discount (<span id="cart-discount-pct">0%</span>):</span>
+                <button id="view-decision-slip-btn" class="text-[11px] text-[#0c6cf2] hover:underline font-normal">View decision</button>
+              </span>
+              <span id="cart-discount-amt" class="font-mono">-₹0.00</span>
+            </div>
+
+            <div class="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">
+              <span>Total Payable:</span>
+              <span id="cart-total" class="font-mono text-base text-slate-900">₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Checkout Actions -->
+          <div class="space-y-2 pt-1">
+            <button 
+              id="rzp-checkout-btn" 
+              class="btn-primary w-full py-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
+            >
+              <span>Proceed to Checkout</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 btn-arrow"></i>
+            </button>
+
+            <button 
+              id="simulate-fail-btn" 
+              class="w-full py-2 text-center text-xs text-slate-400 hover:text-slate-600 transition-colors"
+              title="Simulate checkout drop to test recovery"
+            >
+              Simulate Checkout Drop (Demo Recovery)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Financial Decision Slip Modal -->
+  <div id="decision-slip-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs hidden modal-backdrop">
+    <div class="w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden animate-scale-in">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div>
+          <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400 font-mono">FINANCIAL DECISION</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-0.5" id="slip-decision-id">dec_...</h3>
+        </div>
+        <button id="close-slip-modal-btn" class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-xs">
+        
+        <!-- Status Indicator -->
+        <div id="slip-status-badge" class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 text-emerald-800 flex items-center justify-between">
+          <div class="font-bold text-xs flex items-center gap-1.5" id="slip-status-text">
+            <span>✓</span> APPROVED
+          </div>
+          <span class="text-[11px] font-mono text-emerald-700" id="slip-policy-id">PROMOTIONAL_BUNDLE</span>
+        </div>
+
+        <!-- Financial Parameters Matrix -->
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/80 font-mono text-slate-700">
+          <div>
+            <span class="text-slate-400 text-[10px] font-sans uppercase tracking-wider">Requested Discount</span>
+            <div class="text-sm font-bold text-amber-600 mt-0.5" id="slip-req-discount">50%</div>
+          </div>
+          <div>
+            <span class="text-slate-400 text-[10px] font-sans uppercase tracking-wider">Approved Discount</span>
+            <div class="text-sm font-bold text-emerald-600 mt-0.5" id="slip-appr-discount">15%</div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200/60">
+            <span class="text-slate-400 text-[10px] font-sans uppercase tracking-wider">Original Total</span>
+            <div class="text-sm font-bold text-slate-900 mt-0.5" id="slip-original-total">₹4,999.00</div>
+          </div>
+          <div class="pt-2 border-t border-slate-200/60">
+            <span class="text-slate-400 text-[10px] font-sans uppercase tracking-wider">Final Customer Total</span>
+            <div class="text-base font-extrabold text-[#0c6cf2] mt-0.5" id="slip-final-total">₹4,249.15</div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200/60">
+            <span class="text-slate-400 text-[10px] font-sans uppercase tracking-wider">Merchant Margin</span>
+            <div class="text-sm font-bold text-emerald-600 mt-0.5" id="slip-margin-pct">35.3%</div>
+          </div>
+          <div class="pt-2 border-t border-slate-200/60">
+            <span class="text-slate-400 text-[10px] font-sans uppercase tracking-wider">Minimum Required Margin</span>
+            <div class="text-sm font-medium text-slate-600 mt-0.5" id="slip-min-margin">30%</div>
+          </div>
+        </div>
+
+        <!-- Why this was approved section -->
+        <div class="space-y-1.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200/60">
+          <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">AUDIT PROOF & REASONING</div>
+          <p class="text-xs text-slate-700 leading-relaxed" id="slip-explanation-text">
+            The requested discount exceeded the merchant's configured limit. The system automatically bounded the discount to the maximum policy-approved value while maintaining the minimum margin requirement.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+          <span class="flex items-center gap-1 text-emerald-700 font-medium">
+            <span>✓</span> Append-only SHA-256 chained
+          </span>
+          <a href="/audit" class="text-[#0c6cf2] hover:underline font-medium flex items-center gap-1">
+            <span>View audit record</span>
+            <i data-lucide="arrow-right" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+        <button id="close-slip-btn-footer" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white transition-colors">
+          Close Slip
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App Payment Failure Modal -->
+  <div id="payment-failure-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs hidden modal-backdrop">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden animate-scale-in">
+      
+      <div class="px-6 py-5 space-y-4">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-base font-bold text-slate-900">Payment couldn't be completed</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            We couldn't complete this payment in Test Mode. Your cart is safe and no amount was charged.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between items-center font-mono">
+          <span class="text-slate-500 font-sans">Pending Order Total:</span>
+          <span class="font-bold text-slate-900 text-sm" id="failed-order-amount-display">₹0.00</span>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex flex-wrap items-center justify-end gap-2">
+        <button id="fail-return-cart-btn" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs font-medium transition-colors">
+          Return to Cart
+        </button>
+        <button id="fail-try-again-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
+          Try Again
+        </button>
+        <button id="fail-generate-link-btn" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold shadow-xs">
+          Generate Payment Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recovery Success State Modal -->
+  <div id="recovery-success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs hidden modal-backdrop">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden animate-scale-in">
+      
+      <div class="px-6 py-5 space-y-4">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+          <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-base font-bold text-slate-900">Secure payment link created</h3>
+          <p class="text-xs text-slate-500">Your recovery checkout is ready.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs font-mono">
+          <div class="flex justify-between text-slate-500">
+            <span class="font-sans">Order amount:</span>
+            <span id="rec-order-amount">₹4,249.15</span>
+          </div>
+          <div class="flex justify-between text-emerald-600">
+            <span class="font-sans">Recovery incentive:</span>
+            <span id="rec-incentive-pct">5%</span>
+          </div>
+          <div class="flex justify-between text-slate-900 font-bold pt-2 border-t border-slate-200 text-sm">
+            <span class="font-sans">Final amount:</span>
+            <span class="text-[#0c6cf2]" id="rec-final-amount">₹4,036.69</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between">
+        <button id="close-rec-success-btn" class="text-xs text-slate-500 hover:text-slate-800 transition-colors">
+          Close
+        </button>
+        <a id="rec-continue-payment-btn" href="#" target="_blank" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5">
+          <span>Continue to payment</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 btn-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <!-- Client Script -->
+  <script src="/static/app.js?v=2.2"></script>
+</body>
+</html>

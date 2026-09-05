@@ -1,0 +1,9 @@
+{
+  "max_discount_pct": 15.0,
+  "min_gross_margin_pct": 30.0,
+  "high_value_threshold_inr": 25000.0,
+  "auto_recovery_enabled": true,
+  "recovery_discount_pct": 5.0,
+  "store_name": "Artisan & Tech Collective",
+  "currency": "INR"
+}

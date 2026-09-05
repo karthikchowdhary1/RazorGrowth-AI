@@ -1,0 +1,481 @@
+{
+  "orders": [
+    {
+      "order_id": "seed_ord_001",
+      "amount": 8499.0,
+      "cost": 4675.0,
+      "is_ai_upsold": false,
+      "discount_pct": 0.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T10:00:00Z"
+    },
+    {
+      "order_id": "seed_ord_002",
+      "amount": 14999.0,
+      "cost": 8999.0,
+      "is_ai_upsold": false,
+      "discount_pct": 0.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T11:15:00Z"
+    },
+    {
+      "order_id": "seed_ord_003",
+      "amount": 2499.0,
+      "cost": 1250.0,
+      "is_ai_upsold": false,
+      "discount_pct": 0.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T12:30:00Z"
+    },
+    {
+      "order_id": "seed_ord_004",
+      "amount": 4999.0,
+      "cost": 2750.0,
+      "is_ai_upsold": false,
+      "discount_pct": 0.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T13:45:00Z"
+    },
+    {
+      "order_id": "seed_ord_005",
+      "amount": 20158.0,
+      "cost": 12650.0,
+      "is_ai_upsold": true,
+      "discount_pct": 10.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T14:10:00Z"
+    },
+    {
+      "order_id": "seed_ord_006",
+      "amount": 11497.0,
+      "cost": 6175.0,
+      "is_ai_upsold": true,
+      "discount_pct": 10.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T15:20:00Z"
+    },
+    {
+      "order_id": "seed_ord_007",
+      "amount": 14578.0,
+      "cost": 8529.0,
+      "is_ai_upsold": true,
+      "discount_pct": 10.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T16:00:00Z"
+    },
+    {
+      "order_id": "seed_ord_008",
+      "amount": 23218.0,
+      "cost": 14150.0,
+      "is_ai_upsold": true,
+      "discount_pct": 12.0,
+      "status": "CAPTURED",
+      "created_at": "2026-08-27T17:00:00Z"
+    },
+    {
+      "order_id": "order_TYNAwhq7SWNowa",
+      "amount": 18999.0,
+      "cost": 11400.0,
+      "is_ai_upsold": false,
+      "discount_pct": 0.0,
+      "status": "CAPTURED",
+      "created_at": "2026-09-05T13:32:07.691938+00:00"
+    },
+    {
+      "order_id": "order_TYNEm99ZiB7Sng",
+      "amount": 19348.2,
+      "cost": 12650.0,
+      "is_ai_upsold": true,
+      "discount_pct": 10.0,
+      "status": "CAPTURED",
+      "created_at": "2026-09-05T13:35:49.927780+00:00"
+    }
+  ],
+  "failures": [
+    {
+      "order_id": "seed_fail_001",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": true,
+      "recovery_amount": 18999.0,
+      "created_at": "2026-08-27T12:00:00Z"
+    },
+    {
+      "order_id": "seed_fail_002",
+      "reason": "CARD_DECLINED",
+      "recovered": true,
+      "recovery_amount": 8499.0,
+      "created_at": "2026-08-27T14:30:00Z"
+    },
+    {
+      "order_id": "seed_fail_003",
+      "reason": "MODAL_CLOSED_PRE_AUTHORIZATION",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-08-27T16:45:00Z"
+    },
+    {
+      "order_id": "ord_sim_fail_1787836172473",
+      "reason": "SIMULATED_CARD_DECLINED",
+      "recovered": true,
+      "recovery_amount": 36098.1,
+      "created_at": "2026-08-27T13:09:32.482656+00:00"
+    },
+    {
+      "order_id": "ord_sim_fail_1787839772616",
+      "reason": "SIMULATED_CHECKOUT_TIMEOUT",
+      "recovered": true,
+      "recovery_amount": 27450.25,
+      "created_at": "2026-08-27T14:09:32.628762+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-08-30T13:01:47.004737+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-08-30T13:02:06.228534+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-08-30T13:02:17.916064+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-08-30T14:04:04.549754+00:00"
+    },
+    {
+      "order_id": "ord_test_diag_fail_1",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-08-30T14:04:32.616419+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:47:44.781258+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:47:54.142453+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:48:06.975817+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:48:07.017936+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:48:46.160097+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:48:46.214713+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:48:55.358807+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:48:55.398504+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:08.674338+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:08.785622+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:15.458272+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:15.540515+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:22.677907+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:22.805946+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:29.893204+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:30.015201+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:47.291521+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-01T19:49:47.391554+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T09:37:51.615359+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T09:37:51.719563+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T09:38:06.210870+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T09:38:06.313447+00:00"
+    },
+    {
+      "order_id": "order_TYNE33JB9wARRo",
+      "reason": "BAD_REQUEST_ERROR",
+      "recovered": true,
+      "recovery_amount": 20423.1,
+      "created_at": "2026-09-05T13:37:28.160619+00:00"
+    },
+    {
+      "order_id": "order_TYNE33JB9wARRo",
+      "reason": "BAD_REQUEST_ERROR",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T13:37:34.638024+00:00"
+    },
+    {
+      "order_id": "order_TYNE33JB9wARRo",
+      "reason": "USER_CLOSED_CHECKOUT_MODAL",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T13:38:28.374039+00:00"
+    },
+    {
+      "order_id": "order_TYNFdYISd3v0Q3",
+      "reason": "BAD_REQUEST_ERROR",
+      "recovered": true,
+      "recovery_amount": 20423.1,
+      "created_at": "2026-09-05T13:41:09.617043+00:00"
+    },
+    {
+      "order_id": "order_TYNFdYISd3v0Q3",
+      "reason": "USER_CLOSED_CHECKOUT_MODAL",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T13:41:18.663927+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:08:04.085744+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:08:04.219920+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:08:21.985532+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:08:22.099427+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:11:15.024820+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:12:37.217265+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:13:53.981349+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:31:30.647044+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:33:02.104321+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:41:51.452903+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:43:23.965459+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:44:21.937280+00:00"
+    },
+    {
+      "order_id": "order_TYOQxDJqniBDTh",
+      "reason": "USER_CLOSED_CHECKOUT_MODAL",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:45:27.269815+00:00"
+    },
+    {
+      "order_id": "order_TYOR3uidb4PjkY",
+      "reason": "USER_CLOSED_CHECKOUT_MODAL",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T14:45:32.756562+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T15:00:25.213934+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T15:02:08.809260+00:00"
+    },
+    {
+      "order_id": "ord_fail_greet_1",
+      "reason": "BANK_OTP_TIMEOUT",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T15:09:30.485179+00:00"
+    },
+    {
+      "order_id": "ord_test_fail_e2e_99",
+      "reason": "Test Mode Payment Failure",
+      "recovered": false,
+      "recovery_amount": 0.0,
+      "created_at": "2026-09-05T15:11:15.142954+00:00"
+    }
+  ]
+}
