@@ -140,7 +140,8 @@ class RazorpayService:
         description: str,
         reference_id: str,
         notes: Optional[Dict[str, Any]] = None,
-        expire_minutes: int = 60
+        expire_minutes: int = 60,
+        simulate_only: bool = False
     ) -> Dict[str, Any]:
         """
         Creates a Razorpay Payment Link for asynchronous / recovery checkouts.
@@ -168,7 +169,7 @@ class RazorpayService:
             "expire_by": expire_timestamp
         }
 
-        if self.is_live_test_mode and self.client:
+        if not simulate_only and self.is_live_test_mode and self.client:
             try:
                 link = self.client.payment_link.create(payload)
                 return {

@@ -156,6 +156,7 @@ const API = {
         failed_reason: reason
       })
     });
+    if (res.status === 409) throw new Error("Return to the cart to request merchant approval.");
     if (!res.ok) throw new Error(`HTTP ${res.status} (${res.statusText})`);
     return res.json();
   }
@@ -186,10 +187,27 @@ function showToast(message, type = "info") {
 }
 
 // --- Specialized Bundle Additions for Hero & Bento ---
+const featuredIds = ["prod_espresso_pro", "prod_milk_frother"];
+const featuredDiscount = 12;
+
+async function showFeaturedPrice() {
+  const items = featuredIds.map(id => {
+    const product = catalog.find(p => p.id === id);
+    return {product_id: id, product_name: product.name, unit_price: product.price,
+            unit_cost: product.cost_price, quantity: 1};
+  });
+  const slip = await API.evaluateCart(items, featuredDiscount);
+  const money = value => value.toLocaleString("en-IN", {style: "currency", currency: "INR"});
+  document.getElementById("bundle-price").textContent = money(slip.original_total);
+  document.getElementById("bundle-total").textContent =
+    `${money(slip.final_total)} (Save ${money(slip.discount_amount)})`;
+  document.getElementById("bundle-rate").textContent = `${slip.approved_discount_pct}% off`;
+  document.getElementById("bundle-margin").textContent =
+    `${slip.gross_margin_pct.toFixed(1)}% (Floor: ${slip.target_min_margin_pct}%)`;
+}
+
 async function addBaristaHeroBundle() {
-  await addToCart("prod_espresso_pro", 1);
-  await addToCart("prod_milk_frother", 1);
-  showToast("Added Barista Suite to cart with 12% bundle discount!", "success");
+  await addBundleToCart(featuredIds, Math.max(lastAppliedDiscountPct, featuredDiscount));
   openCartDrawer();
 }
 
@@ -362,7 +380,7 @@ async function updateCartUI() {
     currentDecisionSlip = null;
     lastAppliedDiscountPct = 0.0;
     saveCartToStorage();
-    lucide.createIcons();
+    window.lucide?.createIcons();
     return;
   }
 
@@ -447,7 +465,7 @@ async function updateCartUI() {
     if (upsellBox) upsellBox.classList.add("hidden");
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 // --- Razorpay Checkout Integration ---
@@ -476,7 +494,7 @@ async function initiateRazorpayCheckout() {
       if (btn) {
         btn.disabled = false;
         btn.innerHTML = `<span>Proceed to Checkout</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
-        lucide.createIcons();
+        window.lucide?.createIcons();
       }
       return;
     }
@@ -486,13 +504,21 @@ async function initiateRazorpayCheckout() {
       if (btn) {
         btn.disabled = false;
         btn.innerHTML = `<span>Proceed to Checkout</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
-        lucide.createIcons();
+        window.lucide?.createIcons();
       }
       return;
     }
 
     lastFailedOrderId = orderResp.order_id;
     lastFailedOrderAmount = orderResp.amount;
+
+    // Local orders have no Razorpay checkout session, even when the SDK loaded.
+    if (orderResp.order_id.startsWith("order_test_")) {
+      await API.reportFailure(orderResp.order_id, "SIMULATED_TEST_DROPPED", lastFailedOrderAmount, discountPct);
+      closeCartDrawer();
+      triggerPaymentFailureModal();
+      return;
+    }
 
     // Razorpay Standard Checkout JS Modal
     const options = {
@@ -501,7 +527,7 @@ async function initiateRazorpayCheckout() {
       currency: orderResp.currency,
       name: "Artisan & Tech Collective",
       description: `Order Checkout (${cart.length} items)`,
-      order_id: orderResp.order_id.startsWith("order_test_") ? undefined : orderResp.order_id,
+      order_id: orderResp.order_id,
       handler: async function (response) {
         showToast("Payment captured! Verifying signature...", "info");
         try {
@@ -554,7 +580,7 @@ async function initiateRazorpayCheckout() {
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = `<span>Proceed to Checkout</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
   }
 }
@@ -569,7 +595,7 @@ function triggerPaymentFailureModal() {
   if (modal) {
     modal.classList.remove("hidden");
   }
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function closePaymentFailureModal() {
@@ -603,12 +629,22 @@ async function handleGenerateRecoveryLink() {
       if (recOrderAmt) recOrderAmt.textContent = `₹${recoveryResp.decision_slip.original_total.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
       if (recIncentive) recIncentive.textContent = `${recoveryResp.discount_pct_applied.toFixed(0)}%`;
       if (recFinalAmt) recFinalAmt.textContent = `₹${recoveryResp.final_amount.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
-      if (recContinueBtn) recContinueBtn.href = recoveryResp.short_url;
+      const simulated = recoveryResp.payment_link_id.startsWith("plink_test_");
+      document.getElementById("rec-title").textContent = simulated
+        ? "Payment link preview" : "Test payment link created";
+      document.getElementById("rec-description").textContent = simulated
+        ? "Local simulation. No payment link was sent or activated."
+        : "Continue in Razorpay test mode.";
+      if (recContinueBtn) {
+        recContinueBtn.classList.toggle("hidden", simulated);
+        if (simulated) recContinueBtn.removeAttribute("href");
+        else recContinueBtn.href = recoveryResp.short_url;
+      }
       
       if (recSuccessModal) recSuccessModal.classList.remove("hidden");
-      showToast("Secure Razorpay Payment Link generated!", "success");
-
-      appendChatMessage("assistant", `I have reserved your cart with an audited **${recoveryResp.discount_pct_applied.toFixed(0)}% courtesy discount**. You can complete checkout anytime: [Secure Payment Link](${recoveryResp.short_url})`);
+      appendChatMessage("assistant", simulated
+        ? "Recovery preview created. Your cart is still available. No payment was taken."
+        : `Continue in Razorpay test mode: [Payment link](${recoveryResp.short_url})`);
     }
   } catch (err) {
     showToast("Recovery error: " + err.message, "error");
@@ -616,7 +652,7 @@ async function handleGenerateRecoveryLink() {
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = `Generate Payment Link`;
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
   }
 }
@@ -652,6 +688,9 @@ function openDecisionSlipModal(slip) {
     if (slip.status === "APPROVED") {
       statusText.innerHTML = `<span>✓</span> APPROVED`;
       badge.className = "p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 text-emerald-800 flex items-center justify-between";
+    } else if (slip.status === "PENDING_MERCHANT_APPROVAL") {
+      statusText.textContent = "AWAITING MERCHANT APPROVAL";
+      badge.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-between";
     } else if (slip.status === "BOUNDED" || slip.status === "CLAMPED") {
       statusText.innerHTML = `<span>✓</span> BOUNDED BY POLICY`;
       badge.className = "p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 text-amber-800 flex items-center justify-between";
@@ -663,7 +702,7 @@ function openDecisionSlipModal(slip) {
 
   const modal = document.getElementById("decision-slip-modal");
   if (modal) modal.classList.remove("hidden");
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function closeDecisionSlipModal() {
@@ -755,7 +794,7 @@ function appendChatMessage(role, text, suggestedProducts = [], slip = null, bund
             </div>
             <div class="flex justify-between pt-0.5">
               <span class="text-slate-500">Policy status:</span>
-              <span class="text-emerald-700 font-semibold">Approved within policy</span>
+              <span class="text-emerald-700 font-semibold">${escapeHtml(slip.status.replaceAll('_', ' '))}</span>
             </div>
           </div>
 
@@ -785,7 +824,7 @@ function appendChatMessage(role, text, suggestedProducts = [], slip = null, bund
 
   container.appendChild(msgDiv);
   container.scrollTop = container.scrollHeight;
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function showThinkingIndicator() {
@@ -888,6 +927,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (err) {
     showToast("Failed to load catalog", "error");
   }
+
+  showFeaturedPrice().catch(() => {
+    document.getElementById("bundle-total").textContent = "Price unavailable";
+  });
 
   // Restore and sync cart state from localStorage
   await updateCartUI();
@@ -998,7 +1041,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const chatForm = document.getElementById("chat-form");
   const chatInput = document.getElementById("chat-input");
   
-  function updateQuickActionChips(actions) {
+  function updateQuickActionChips(actions, decisionSlip) {
     const promptContainer = document.getElementById("prompt-chips");
     if (!promptContainer || !actions || actions.length === 0) return;
 
@@ -1011,6 +1054,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     promptContainer.querySelectorAll(".prompt-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const prompt = chip.getAttribute("data-prompt");
+        if (decisionSlip && ["View Financial Decision", "View Decision Slip"].includes(prompt)) {
+          openDecisionSlipModal(decisionSlip);
+          return;
+        }
         if (chatInput && chatForm && prompt) {
           chatInput.value = prompt;
           chatForm.dispatchEvent(new Event("submit"));
@@ -1080,7 +1127,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Dynamically update prompt suggestion chips
         if (resp.quick_actions && resp.quick_actions.length > 0) {
-          updateQuickActionChips(resp.quick_actions);
+          updateQuickActionChips(resp.quick_actions, resp.decision_slip);
         }
 
       } catch (err) {
@@ -1123,10 +1170,10 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
         `;
       }
-      lucide.createIcons();
+      window.lucide?.createIcons();
       showToast("Chat reset", "info");
     });
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 });

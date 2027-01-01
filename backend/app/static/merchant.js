@@ -184,7 +184,7 @@ async function loadApprovals() {
           <p class="text-xs text-slate-400">All customer carts are operating safely within automated guardrails.</p>
         </div>
       `;
-      lucide.createIcons();
+      window.lucide?.createIcons();
       return;
     }
 
@@ -240,7 +240,7 @@ async function loadApprovals() {
       </div>
     `).join('');
 
-    lucide.createIcons();
+    window.lucide?.createIcons();
   } catch (err) {
     console.error("[MerchantDashboard] loadApprovals error:", err);
     showToast("Unable to load approvals: " + err.message, "error");
@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> Update Policy Guardrails`;
-          lucide.createIcons();
+          window.lucide?.createIcons();
         }
       }
     });
@@ -393,5 +393,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 });

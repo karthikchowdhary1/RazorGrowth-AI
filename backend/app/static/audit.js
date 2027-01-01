@@ -142,7 +142,7 @@ function renderLedger() {
     `;
   }).join('');
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function togglePayload(id) {
@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await verifyChain();
     showToast("Cryptographic SHA-256 integrity verification passed!", "success");
     btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> <span>Verify Hash Chain</span>`;
-    lucide.createIcons();
+    window.lucide?.createIcons();
   });
 
   // Refresh Button
@@ -187,5 +187,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     showToast("Ledger refreshed", "info");
   });
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 });

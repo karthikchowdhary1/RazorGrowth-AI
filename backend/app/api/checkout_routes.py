@@ -138,7 +138,7 @@ def create_checkout_order(req: CreateOrderRequest):
             "amount": decision_slip.final_total,
             "cost": sum(item.unit_cost * item.quantity for item in req.items),
             "is_ai_upsold": req.is_ai_upsold,
-            "discount_pct": req.discount_pct,
+            "discount_pct": decision_slip.approved_discount_pct,
             "session_id": req.session_id
         }
 
@@ -224,6 +224,12 @@ def report_checkout_failure(payload: Dict[str, Any]):
     amount = float(payload.get("amount", 0.0))
     discount_pct = float(payload.get("discount_pct", 0.0))
 
+    # The demo button skips order creation. Keep its quote local to the demo.
+    if order_id.startswith("ord_sim_fail_"):
+        ORDER_METADATA_STORE[order_id] = {
+            "session_id": session_id, "discount_pct": discount_pct, "amount": amount
+        }
+
     # Record failure in metrics and concierge session memory
     metrics_service.record_payment_failure(order_id=order_id, reason=reason)
     llm_concierge_service.record_payment_failure_state(session_id, reason)
@@ -257,7 +263,8 @@ def generate_permissioned_recovery_link(req: PermissionedRecoveryRequest):
     with duplicate payment protection and an audited courtesy recovery discount.
     """
     # 1. Duplicate-Payment Protection: Verify order has not already been captured
-    if razorpay_service.is_order_already_paid(req.order_id):
+    simulated = req.order_id.startswith(("ord_sim_fail_", "order_test_"))
+    if not simulated and razorpay_service.is_order_already_paid(req.order_id):
         raise HTTPException(
             status_code=400,
             detail="Order is already paid and captured. Duplicate payment link generation blocked."
@@ -265,14 +272,21 @@ def generate_permissioned_recovery_link(req: PermissionedRecoveryRequest):
 
     # 2. Evaluate Bounded Recovery Discount (e.g. 5% courtesy incentive)
     current_settings = settings_service.get_settings()
-    courtesy_discount_pct = current_settings.recovery_discount_pct
+    # A recovery offer should not replace a better discount with a smaller one.
+    # Re-evaluate the larger of the two under the merchant's current rules.
+    order = ORDER_METADATA_STORE.get(req.order_id, {})
+    prior_discount = order.get("discount_pct", 0) if order.get("session_id") == req.session_id else 0
+    recovery_discount = max(current_settings.recovery_discount_pct, prior_discount)
     decision_slip = FinancialGuardrailEngine.evaluate_discount(
         cart_items=req.cart_items,
-        requested_discount_pct=courtesy_discount_pct,
+        requested_discount_pct=recovery_discount,
         action="PERMISSIONED_PAYMENT_RECOVERY",
         settings=current_settings,
         policy_id="POLICY_RECOVERY_RETENTION_V1"
     )
+
+    if decision_slip.status == GuardrailStatus.PENDING_MERCHANT_APPROVAL:
+        raise HTTPException(status_code=409, detail="Merchant approval required. Return to the cart to request approval.")
 
     # 3. Create Razorpay Payment Link
     link_resp = razorpay_service.create_payment_link(
@@ -282,10 +296,11 @@ def generate_permissioned_recovery_link(req: PermissionedRecoveryRequest):
         phone=req.shopper_phone or "+919876543210",
         description=f"Recovery Checkout for {len(req.cart_items)} item(s) (Includes {decision_slip.approved_discount_pct:.1f}% Courtesy Discount)",
         reference_id=f"rec_{req.order_id[:12]}",
+        simulate_only=simulated,
         notes={"original_order_id": req.order_id, "decision_id": decision_slip.decision_id}
     )
 
-    # 4. Record Recovery in Metrics Service
+    # 4. Track link issuance separately from captured orders.
     metrics_service.record_recovery_success(order_id=req.order_id, amount=decision_slip.final_total)
 
     # 5. Append to Cryptographic Audit Ledger
@@ -310,7 +325,8 @@ def generate_permissioned_recovery_link(req: PermissionedRecoveryRequest):
         final_amount=decision_slip.final_total,
         expires_at=str(link_resp.get("expire_by")),
         decision_slip=decision_slip,
-        message=f"Razorpay Payment Link generated successfully with a {decision_slip.approved_discount_pct:.1f}% recovery discount."
+        message=("Simulated recovery preview" if link_resp["id"].startswith("plink_test_")
+                 else "Razorpay test payment link created")
     )
 
 @router.post("/webhook")
