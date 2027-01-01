@@ -13,7 +13,7 @@ from .api.merchant_routes import router as merchant_router
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Production-Grade AI Merchant Growth & Agentic Commerce Platform for Razorpay AI Buildathon (Track 01)"
+    description="Conversational shopping and checkout demo for the Razorpay AI Buildathon (Track 01)"
 )
 
 # CORS configuration

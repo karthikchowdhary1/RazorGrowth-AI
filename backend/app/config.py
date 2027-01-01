@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = Path(os.getenv("RAZORGROWTH_DATA_DIR") or BASE_DIR / "data")
 DATA_DIR.mkdir(exist_ok=True, parents=True)
 
 class Settings(BaseModel):
@@ -20,8 +20,6 @@ class Settings(BaseModel):
     RAZORPAY_WEBHOOK_SECRET: str = os.getenv("RAZORPAY_WEBHOOK_SECRET", "mock_webhook_secret_999")
     
     # AI Engine Credentials
-    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     
@@ -37,7 +35,7 @@ class Settings(BaseModel):
     MERCHANT_SETTINGS_PATH: str = str(DATA_DIR / "merchant_settings.json")
     
     # Server config
-    HOST: str = os.getenv("HOST", "0.0.0.0")
+    HOST: str = os.getenv("HOST", "127.0.0.1")
     PORT: int = int(os.getenv("PORT", "8000"))
 
 settings = Settings()
